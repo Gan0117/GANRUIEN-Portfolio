@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}CV — {{ profile.name }}{% endblock %}
+
+{% block content %}
+<section class="space-y-8">
+  <div class="flex flex-wrap items-center justify-between gap-4 border-b pb-6" style="border-color: color-mix(in srgb, var(--text) 12%, transparent);">
+    <div>
+      <h1 class="text-3xl font-extrabold">{{ profile.name }}</h1>
+      <p class="text-base opacity-80">{{ profile.title }} · {{ profile.location }}</p>
+      <p class="mt-1 text-sm font-semibold" style="color: var(--accent);">{{ profile.internship_status }}</p>
+    </div>
+    <a href="/resume.pdf" class="rounded-lg px-4 py-2 text-sm font-semibold text-white" style="background-color: var(--accent);">Download PDF Resume</a>
+  </div>
+
+  <div class="grid gap-4 text-sm sm:grid-cols-2">
+    <div><strong>Email:</strong> <a href="mailto:{{ profile.email }}" class="underline">{{ profile.email }}</a></div>
+    <div><strong>Phone:</strong> <button type="button" data-phone-reveal="{{ profile.phone }}" class="cursor-pointer underline">Click to reveal</button></div>
+    <div><strong>Languages:</strong> {{ profile.languages.join(" · ") }}</div>
+    <div><strong>Hobbies:</strong> {{ profile.hobbies.join(" · ") }}</div>
+    <div><strong>GitHub:</strong> <a href="{{ profile.github }}" target="_blank" rel="noopener noreferrer" class="underline">{{ profile.github }}</a></div>
+    <div><strong>LinkedIn:</strong> <a href="{{ profile.linkedin }}" target="_blank" rel="noopener noreferrer" class="underline">Profile</a></div>
+  </div>
+
+  <div class="space-y-4">
+    <h2 class="text-xl font-bold">Education &amp; Career</h2>
+    {% for item in milestones %}
+    <div class="rounded-xl border p-4" style="background-color: var(--surface); border-color: color-mix(in srgb, var(--text) 12%, transparent);">
+      <div class="flex flex-wrap justify-between gap-2">
+        <h3 class="font-bold">{{ item.title }} — {{ item.institution }}</h3>
+        <span class="text-xs font-semibold" style="color: var(--accent);">{{ item.period }}</span>
+      </div>
+      <p class="mt-1 text-sm opacity-85">{{ item.summary }}</p>
+      <ul class="mt-2 list-disc pl-5 text-sm opacity-80">
+        {% for h in item.highlights %}
+          <li>{{ h }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

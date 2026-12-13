@@ -1,0 +1,23 @@
+<nav id="flow-line-nav" class="flow-line-nav no-print hidden xl:flex fixed left-6 top-1/2 z-40 -translate-y-1/2 flex-col" aria-label="Section progress navigation">
+  <div class="relative flex flex-col gap-9 pl-5">
+    <!-- Vertical Track & Dynamic Fill -->
+    <div class="absolute bottom-2 left-[5px] top-2 w-[2px] rounded-full" style="background-color: var(--border);">
+      <div id="flow-line-fill" class="w-full origin-top rounded-full transition-transform duration-150" style="height: 100%; background-color: var(--accent); transform: scaleY(0);"></div>
+    </div>
+
+    <a href="#hero" data-flow-point="hero" class="flow-point group relative flex items-center gap-3 text-xs font-medium transition-opacity">
+      <span class="flow-dot absolute -left-5 h-3 w-3 rounded-full border-2 transition-all duration-200" style="background-color: var(--bg); border-color: var(--border);"></span>
+      <span class="flow-label max-w-[140px] leading-tight opacity-65 transition-all group-hover:opacity-100">My Information</span>
+    </a>
+
+    <a href="#projects" data-flow-point="projects" class="flow-point group relative flex items-center gap-3 text-xs font-medium transition-opacity">
+      <span class="flow-dot absolute -left-5 h-3 w-3 rounded-full border-2 transition-all duration-200" style="background-color: var(--bg); border-color: var(--border);"></span>
+      <span class="flow-label max-w-[140px] leading-tight opacity-65 transition-all group-hover:opacity-100">Winning Highlights &amp; Projects</span>
+    </a>
+
+    <a href="#career" data-flow-point="career" class="flow-point group relative flex items-center gap-3 text-xs font-medium transition-opacity">
+      <span class="flow-dot absolute -left-5 h-3 w-3 rounded-full border-2 transition-all duration-200" style="background-color: var(--bg); border-color: var(--border);"></span>
+      <span class="flow-label max-w-[140px] leading-tight opacity-65 transition-all group-hover:opacity-100">Career &amp; Education (2022 – Present)</span>
+    </a>
+  </div>
+</nav>

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} — {{ profile.name }}{% endblock %}
+
+{% block content %}
+<article class="space-y-6">
+  <a href="/blog" class="text-sm font-medium hover:underline" style="color: var(--accent);">&larr; Back to blog</a>
+  <header class="space-y-2">
+    <p class="text-sm font-semibold" style="color: var(--accent);">{{ post.date }}</p>
+    <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">{{ post.title }}</h1>
+  </header>
+  <div class="space-y-4 leading-relaxed opacity-90">
+    {{ post.html_content|safe }}
+  </div>
+</article>
+{% endblock %}
