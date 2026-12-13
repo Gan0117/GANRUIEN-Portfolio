@@ -1,0 +1,62 @@
+[[projects]]
+slug = "ecopal"
+name = "EcoPal"
+award = "Silver List · DIGITEX 2026 · Top 10 Finalist · UTMHackathon 2026"
+date = "May 2026"
+role = "Team Leader"
+summary = "A gamified personal finance app built with Flutter that turns financial habits into a living, breathing garden; pitched one-on-one to visitors and judges at a DIGITEX booth."
+stack = ["Dart", "Flutter", "FastAPI"]
+repo_url = "https://github.com/Gan0117/UTMHackathon_EcoPal"
+cover_image = "/static/images/projects/EcoPal/EcoPal.jpg"
+gallery = [
+  "/static/images/projects/EcoPal/EcoPal_2.jpg",
+  "/static/images/projects/EcoPal/EcoPal_3.jpg",
+  "/static/images/projects/EcoPal/EcoPal_4.jpg",
+  "/static/images/projects/EcoPal/EcoPal_5.jpg"
+]
+featured = true
+
+[[projects]]
+slug = "holyship"
+name = "HolyShip"
+award = "Champion · Averis x Monash Hackathon 2026"
+date = "Sep 2026"
+role = "Team Member"
+summary = "An end-to-end shipping document verification platform turning incoming Outlook emails into a trusted SI/BL verification workflow with a shared backend, web dashboard, and auditable human review."
+stack = ["Python", "Vite", "TypeScript"]
+repo_url = "https://github.com/Gan0117/HolyShip"
+cover_image = "/static/images/projects/HolyShip/HolyShip.jpg"
+gallery = [
+  "/static/images/projects/HolyShip/HolyShip_2.jpg",
+  "/static/images/projects/HolyShip/HolyShip_3.jpg"
+]
+featured = true
+
+[[projects]]
+slug = "cityresponder"
+name = "CityResponder"
+award = "Top 5 Finalist · ZTE Project Nexus"
+date = "Jul – Oct 2026"
+role = "Team Member"
+summary = "A full-stack IoT emergency dispatch platform fusing smoke/heat sensors and YOLOv8 vision into calibrated fire-confidence scores, with hazard-aware A* routing, ESP32 traffic-light green corridors, React dashboards, and an immutable event-sourced audit ledger."
+stack = ["FastAPI", "React", "TypeScript", "MQTT", "ESP32", "YOLOv8"]
+repo_url = "https://github.com/jiahui-1101/CityResponder"
+cover_image = "/static/images/projects/CityResponder/CityResponder.jpg"
+gallery = [
+  "/static/images/projects/CityResponder/CityResponder_2.jpg",
+  "/static/images/projects/CityResponder/CityResponder_3.jpg"
+]
+featured = true
+
+[[projects]]
+slug = "jomparttime"
+name = "JomParttime"
+award = "ILMUcode: Jom Bina Hackathon (YTL AI Labs) · Latest"
+date = "Dec 2026"
+role = "Team Leader"
+summary = "\"LinkedIn for Part-Timers in Malaysia\" — turns informal event and gig shifts into a verified, portable Work Passport with YTL ILMU AI ComCard & multilingual chat parsing, conflict-free scheduling, live-camera watermarked attendance, and mutual reviews."
+stack = ["Next.js", "TypeScript", "Prisma", "Supabase", "ILMU AI"]
+repo_url = "https://github.com/Gan0117/JomParttime"
+cover_image = "/static/images/projects/JomParttime/JomParttime.png"
+gallery = []
+featured = true

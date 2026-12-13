@@ -1,0 +1,31 @@
+[[milestones]]
+year = "2022"
+period = "2022"
+title = "SPM (Sijil Pelajaran Malaysia)"
+institution = "SMK Paloh"
+category = "education"
+summary = "Completed secondary education with 6As in SPM and discovered a strong interest in software and problem solving."
+highlights = ["6As in SPM"]
+
+[[milestones]]
+year = "2023"
+period = "2023 – 2024"
+title = "Foundation in Physical Science"
+institution = "UTM SPACE"
+category = "education"
+summary = "Built strong foundations in mathematics, physics, and computing with top academic standing."
+highlights = ["CGPA: 4.00 / 4.00", "11A+ overall"]
+
+[[milestones]]
+year = "2024"
+period = "Sep 2024 – Present"
+title = "Bachelor of Software Engineering (Honours)"
+institution = "Universiti Teknologi Malaysia (UTM)"
+category = "education"
+summary = "Year 3 Software Engineering student (CGPA: 3.97/4.00), Club Member & Internship Mentor at Airost UTM."
+highlights = [
+  "CGPA: 3.97 / 4.00",
+  "Averis x Monash Hackathon 2026 Champion",
+  "ZTE Project Nexus Top 5 · DIGITEX 2026 Silver List · UTMHackathon 2026 Top 10",
+  "Airost UTM Club Member & Internship Mentor (Nov 2025 – Present)"
+]
