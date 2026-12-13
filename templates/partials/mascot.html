@@ -1,20 +1,12 @@
 <aside class="mascot-dock no-print fixed bottom-4 right-4 z-50 flex flex-col items-end gap-2.5" aria-label="Interactive mascot assistant">
-  <!-- Manga-Style Speech Bubble with Upper-Left Close Button -->
+  <!-- Manga-Style Speech Bubble -->
   <div
     id="mascot-bubble"
     role="status"
     aria-live="polite"
-    class="manga-bubble relative hidden max-w-[260px] rounded-2xl border-2 px-4 pb-3 pt-4 text-xs font-semibold leading-snug"
+    class="manga-bubble relative hidden max-w-[260px] rounded-2xl border-2 px-4 py-3 text-xs font-semibold leading-snug"
     style="background-color: var(--surface); border-color: var(--text); color: var(--text);"
   >
-    <button
-      id="mascot-bubble-close"
-      type="button"
-      class="absolute -left-2.5 -top-2.5 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border-2 text-xs font-extrabold transition-transform hover:scale-110"
-      style="background-color: var(--surface); border-color: var(--text); color: var(--text);"
-      aria-label="Close chat"
-      title="Close chat"
-    >&times;</button>
     <span id="mascot-bubble-tag" class="mb-1 hidden text-[10px] font-extrabold uppercase tracking-wider" style="color: var(--accent);">Fun Fact About Me</span>
     <p id="mascot-bubble-text"></p>
   </div>

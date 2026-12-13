@@ -3,7 +3,6 @@ export function initMascot() {
   const bubble = document.getElementById('mascot-bubble');
   const bubbleText = document.getElementById('mascot-bubble-text');
   const bubbleTag = document.getElementById('mascot-bubble-tag');
-  const closeBtn = document.getElementById('mascot-bubble-close');
   if (!btn || !bubble || !bubbleText) return;
 
   const funFacts = [
@@ -41,13 +40,6 @@ export function initMascot() {
     }
     bubble.classList.remove('hidden');
   };
-
-  // Upper-left 'x' button closes the manga chat box
-  closeBtn?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    chatDismissed = true;
-    bubble.classList.add('hidden');
-  });
 
   // Clicking ANY cat (laying, hanging, or sitting mascot) shows a fun fact
   document.querySelectorAll('[data-funfact-cat]').forEach((catEl) => {
