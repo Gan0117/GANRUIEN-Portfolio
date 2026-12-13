@@ -1,0 +1,100 @@
+<aside class="mascot-dock no-print fixed bottom-4 right-4 z-50 flex flex-col items-end gap-2.5" aria-label="Interactive mascot assistant">
+  <!-- Manga-Style Speech Bubble with Upper-Left Close Button -->
+  <div
+    id="mascot-bubble"
+    role="status"
+    aria-live="polite"
+    class="manga-bubble relative hidden max-w-[260px] rounded-2xl border-2 px-4 pb-3 pt-4 text-xs font-semibold leading-snug"
+    style="background-color: var(--surface); border-color: var(--text); color: var(--text);"
+  >
+    <button
+      id="mascot-bubble-close"
+      type="button"
+      class="absolute -left-2.5 -top-2.5 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border-2 text-xs font-extrabold transition-transform hover:scale-110"
+      style="background-color: var(--surface); border-color: var(--text); color: var(--text);"
+      aria-label="Close chat"
+      title="Close chat"
+    >&times;</button>
+    <span id="mascot-bubble-tag" class="mb-1 hidden text-[10px] font-extrabold uppercase tracking-wider" style="color: var(--accent);">Fun Fact About Me</span>
+    <p id="mascot-bubble-text"></p>
+  </div>
+
+  <div class="flex items-end">
+    <button
+      id="mascot-btn"
+      data-funfact-cat
+      type="button"
+      class="group relative flex cursor-pointer items-center justify-center bg-transparent p-0 transition-transform duration-200 hover:scale-105 active:scale-95"
+      aria-label="Interact with sitting tabby cat mascot for a fun fact"
+      title="Click me for a fun fact!"
+    >
+      <svg id="mascot-svg" viewBox="0 0 92 84" class="h-24 w-24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <clipPath id="clip-cat-mascot">
+            <path
+              d="M17 69
+                 C16.5 54, 16.5 31, 18.5 16
+                 C19.2 11.5, 22 11, 24.5 15
+                 C27.5 19.5, 30 22, 35 22.5
+                 L42 22.5
+                 C47 22, 50 18.5, 53.5 13.5
+                 C56 10, 59 10.5, 59.5 15
+                 C60.2 28, 60.2 44, 60 56
+                 C65 60, 72 60, 76 54
+                 C79 50, 84 53, 82 58
+                 C78 67, 68 71, 60 68
+                 C59.8 72, 57.5 74, 54 74
+                 L23 74
+                 C19 74, 17.2 72, 17 69
+                 Z"
+            />
+          </clipPath>
+        </defs>
+
+        <!-- Subtle Ground Shadow -->
+        <ellipse cx="44" cy="75" rx="28" ry="4" fill="var(--text)" opacity="0.1" />
+
+        <!-- Minimalist Blocky Sitting Tabby Cat Silhouette + Curled Tail -->
+        <path
+          d="M17 69
+             C16.5 54, 16.5 31, 18.5 16
+             C19.2 11.5, 22 11, 24.5 15
+             C27.5 19.5, 30 22, 35 22.5
+             L42 22.5
+             C47 22, 50 18.5, 53.5 13.5
+             C56 10, 59 10.5, 59.5 15
+             C60.2 28, 60.2 44, 60 56
+             C65 60, 72 60, 76 54
+             C79 50, 84 53, 82 58
+             C78 67, 68 71, 60 68
+             C59.8 72, 57.5 74, 54 74
+             L23 74
+             C19 74, 17.2 72, 17 69
+             Z"
+          fill="var(--cat-body)"
+        />
+
+        <!-- Tabby Stripes (Clipped to Silhouette: Head, Back/Sides & Tail) -->
+        <g clip-path="url(#clip-cat-mascot)" stroke="var(--cat-stripe)" stroke-linecap="round" fill="none">
+          <!-- Forehead Tabby Stripes -->
+          <path d="M33 21 L33 29" stroke-width="2.6" />
+          <path d="M38.5 21 L38.5 31" stroke-width="2.8" />
+          <path d="M44 21 L44 29" stroke-width="2.6" />
+          <!-- Back / Side Tabby Stripes -->
+          <path d="M15 48 L27 50" stroke-width="3.6" />
+          <path d="M15 56 L29 58" stroke-width="3.6" />
+          <path d="M15 64 L26 65" stroke-width="3.6" />
+          <path d="M62 48 L50 50" stroke-width="3.6" />
+          <path d="M62 56 L48 58" stroke-width="3.6" />
+          <!-- Tail Stripes -->
+          <path d="M67 57 L65 70" stroke-width="3.2" />
+          <path d="M75 53 L75 66" stroke-width="3.2" />
+        </g>
+
+        <!-- Crisp Pure Round Black Eyes (Cursor-Tracking) -->
+        <circle data-track-eye data-cx="27.5" data-cy="37" data-r="2.2" cx="27.5" cy="37" r="4.4" fill="var(--cat-pupil)" />
+        <circle data-track-eye data-cx="49.5" data-cy="37" data-r="2.2" cx="49.5" cy="37" r="4.4" fill="var(--cat-pupil)" />
+      </svg>
+    </button>
+  </div>
+</aside>
