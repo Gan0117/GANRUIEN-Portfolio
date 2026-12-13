@@ -3,32 +3,32 @@
 {% block content %}
 {% include "partials/flow_line.html" %}
 
-<section id="hero" class="py-6">
-  <div class="flex flex-col items-start gap-7 md:flex-row md:items-center md:gap-10">
+<section id="hero" class="scroll-mt-16 py-2 sm:py-6">
+  <div class="flex flex-col items-center gap-5 text-center md:flex-row md:items-center md:gap-10 md:text-left">
     <div class="shrink-0">
       <img
         src="/static/images/GANRUIEN.jpg"
         alt="{{ profile.name }} portrait"
-        class="h-64 w-44 rounded-2xl border-2 object-cover object-top shadow-lg sm:h-80 sm:w-56"
+        class="h-48 w-36 rounded-2xl border-2 object-cover object-top shadow-lg sm:h-80 sm:w-56"
         style="border-color: var(--accent); background-color: var(--surface);"
       />
     </div>
-    <div class="space-y-4">
-      <span class="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold" style="border-color: var(--accent); color: var(--accent);">
-        <span class="h-2 w-2 rounded-full" style="background-color: var(--accent);"></span>
+    <div class="w-full space-y-3.5 sm:space-y-4">
+      <span class="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[11px] font-semibold sm:text-xs" style="border-color: var(--accent); color: var(--accent);">
+        <span class="h-2 w-2 shrink-0 rounded-full" style="background-color: var(--accent);"></span>
         {{ profile.internship_status }}
       </span>
-      <h1 class="text-4xl font-extrabold tracking-tight sm:text-5xl">{{ profile.name }}</h1>
-      <p class="text-lg font-medium opacity-85">{{ profile.title }}</p>
-      <p class="max-w-2xl text-base leading-relaxed opacity-80">{{ profile.about }}</p>
-      <div class="flex flex-wrap gap-3 pt-1 text-sm">
-        <a href="{{ profile.github }}" target="_blank" rel="noopener noreferrer" class="rounded-lg border px-4 py-2 font-medium hover:opacity-80" style="border-color: var(--border);">GitHub</a>
-        <a href="{{ profile.linkedin }}" target="_blank" rel="noopener noreferrer" class="rounded-lg border px-4 py-2 font-medium hover:opacity-80" style="border-color: var(--border);">LinkedIn</a>
-        <a href="mailto:{{ profile.email }}" class="rounded-lg border px-4 py-2 font-medium hover:opacity-80" style="border-color: var(--border);">{{ profile.email }}</a>
-        <button type="button" data-phone-reveal="{{ profile.phone }}" class="cursor-pointer rounded-lg border px-4 py-2 font-medium hover:opacity-80" style="border-color: var(--border);">Reveal Phone</button>
-        <a href="/cv" class="rounded-lg px-4 py-2 font-medium text-white" style="background-color: var(--accent);">View Full CV</a>
+      <h1 class="text-3xl font-extrabold tracking-tight sm:text-5xl">{{ profile.name }}</h1>
+      <p class="text-base font-medium opacity-85 sm:text-lg">{{ profile.title }}</p>
+      <p class="max-w-2xl text-left text-[15px] leading-relaxed opacity-80 sm:text-base">{{ profile.about }}</p>
+      <div class="grid w-full grid-cols-2 gap-2.5 pt-1 text-sm sm:flex sm:w-auto sm:flex-wrap sm:gap-3">
+        <a href="{{ profile.github }}" target="_blank" rel="noopener noreferrer" class="flex min-h-[44px] items-center justify-center rounded-xl border px-4 py-2 font-medium active:scale-[0.98] hover:opacity-80 sm:min-h-0 sm:rounded-lg" style="border-color: var(--border);">GitHub</a>
+        <a href="{{ profile.linkedin }}" target="_blank" rel="noopener noreferrer" class="flex min-h-[44px] items-center justify-center rounded-xl border px-4 py-2 font-medium active:scale-[0.98] hover:opacity-80 sm:min-h-0 sm:rounded-lg" style="border-color: var(--border);">LinkedIn</a>
+        <a href="mailto:{{ profile.email }}" class="flex min-h-[44px] items-center justify-center rounded-xl border px-4 py-2 font-medium active:scale-[0.98] hover:opacity-80 sm:min-h-0 sm:rounded-lg" style="border-color: var(--border);"><span class="sm:hidden">Email Me</span><span class="hidden sm:inline">{{ profile.email }}</span></a>
+        <button type="button" data-phone-reveal="{{ profile.phone }}" class="flex min-h-[44px] cursor-pointer items-center justify-center rounded-xl border px-4 py-2 font-medium active:scale-[0.98] hover:opacity-80 sm:min-h-0 sm:rounded-lg" style="border-color: var(--border);">Reveal Phone</button>
+        <a href="/cv" class="order-first col-span-2 flex min-h-[46px] items-center justify-center rounded-xl px-4 py-2.5 font-semibold text-white shadow-sm active:scale-[0.98] sm:order-none sm:col-span-1 sm:min-h-0 sm:rounded-lg sm:py-2 sm:font-medium sm:shadow-none" style="background-color: var(--accent);">View Full CV</a>
       </div>
-      <div class="flex flex-wrap gap-2 pt-1 text-xs opacity-80">
+      <div class="flex flex-wrap justify-center gap-2 pt-1 text-xs opacity-80 md:justify-start">
         {% for hobby in profile.hobbies %}
           <span class="rounded-md px-2.5 py-1" style="background-color: var(--surface);">{{ hobby }}</span>
         {% endfor %}
@@ -37,26 +37,26 @@
   </div>
 </section>
 
-<section id="projects" class="relative mt-16 space-y-6">
+<section id="projects" class="relative mt-12 scroll-mt-16 space-y-5 sm:mt-16 sm:space-y-6">
   <!-- Sticky Project Timeline Header with Laying Cat perched on top -->
-  <div class="sticky top-14 z-30 -mx-2 rounded-2xl border px-4 py-3 backdrop-blur-md" style="border-color: var(--border); background-color: color-mix(in srgb, var(--bg) 90%, transparent);">
+  <div class="sticky top-[57px] z-30 -mx-2 rounded-2xl border px-3 py-2.5 backdrop-blur-md sm:top-14 sm:px-4 sm:py-3" style="border-color: var(--border); background-color: color-mix(in srgb, var(--bg) 90%, transparent);">
     {% include "partials/cat_laying.html" %}
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <h2 class="text-xl font-bold tracking-tight sm:text-2xl">Winning Highlights &amp; Projects</h2>
-      <div class="flex items-center gap-2 text-xs">
+    <div class="flex items-center justify-between gap-2 sm:flex-wrap sm:gap-3">
+      <h2 class="text-lg font-bold tracking-tight sm:text-2xl">Winning Highlights &amp; Projects</h2>
+      <div class="flex shrink-0 items-center gap-1.5 text-xs sm:gap-2">
         <span class="hidden opacity-70 sm:inline">Scroll or &larr; / &rarr;</span>
-        <button id="proj-prev" type="button" class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border font-bold hover:opacity-80" style="border-color: var(--border);" aria-label="Previous project">&larr;</button>
-        <button id="proj-next" type="button" class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border font-bold hover:opacity-80" style="border-color: var(--border);" aria-label="Next project">&rarr;</button>
+        <button id="proj-prev" type="button" class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border font-bold active:scale-95 hover:opacity-80 sm:h-8 sm:w-8" style="border-color: var(--border);" aria-label="Previous project">&larr;</button>
+        <button id="proj-next" type="button" class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border font-bold active:scale-95 hover:opacity-80 sm:h-8 sm:w-8" style="border-color: var(--border);" aria-label="Next project">&rarr;</button>
       </div>
     </div>
     <!-- Horizontal Project Timeline Rail -->
-    <div class="mt-3 flex items-center gap-2 overflow-x-auto pb-0.5 text-xs">
+    <div id="proj-timeline-rail" class="no-scrollbar mt-2.5 flex items-center gap-2 overflow-x-auto pb-0.5 text-xs sm:mt-3">
       {% for project in projects %}
       {% if project.featured %}
         <button
           type="button"
           data-proj-timeline-node="{{ loop.index0 }}"
-          class="proj-timeline-node shrink-0 cursor-pointer rounded-full border px-3 py-1 transition-all"
+          class="proj-timeline-node shrink-0 cursor-pointer rounded-full border px-3 py-1.5 transition-all sm:py-1"
           style="border-color: var(--border);"
         >{{ project.date }} · {{ project.name }}</button>
       {% endif %}
@@ -65,14 +65,14 @@
   </div>
 
   <!-- Scroll-Driven Sticky Stacking Project Timeline Cards -->
-  <div class="relative space-y-10 pb-8">
+  <div class="relative space-y-6 pb-4 md:space-y-10 md:pb-8">
     {% for project in projects %}
     {% if project.featured %}
     <article
       data-project-card
       data-project-slug="{{ project.slug }}"
       data-stack-index="{{ loop.index0 }}"
-      class="project-card project-timeline-card grid cursor-pointer gap-6 rounded-2xl border p-5 shadow-md md:grid-cols-12 md:items-center"
+      class="project-card project-timeline-card grid cursor-pointer scroll-mt-44 gap-4 rounded-2xl border p-4 shadow-md md:scroll-mt-0 md:grid-cols-12 md:items-center md:gap-6 md:p-5"
       style="--stack-idx: {{ loop.index0 }}; background-color: var(--surface); border-color: var(--border);"
     >
       <div class="md:col-span-6">
@@ -84,8 +84,8 @@
             {% endfor %}
           </div>
           {% if !project.gallery.is_empty() %}
-            <button data-gallery-prev type="button" class="absolute left-2 top-1/2 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/55 text-sm font-bold text-white backdrop-blur-sm hover:bg-black/75" aria-label="Previous photo">&lsaquo;</button>
-            <button data-gallery-next type="button" class="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/55 text-sm font-bold text-white backdrop-blur-sm hover:bg-black/75" aria-label="Next photo">&rsaquo;</button>
+            <button data-gallery-prev type="button" class="absolute left-2 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/55 text-base font-bold text-white backdrop-blur-sm active:scale-95 hover:bg-black/75 sm:h-8 sm:w-8 sm:text-sm" aria-label="Previous photo">&lsaquo;</button>
+            <button data-gallery-next type="button" class="absolute right-2 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/55 text-base font-bold text-white backdrop-blur-sm active:scale-95 hover:bg-black/75 sm:h-8 sm:w-8 sm:text-sm" aria-label="Next photo">&rsaquo;</button>
             <span data-gallery-counter class="pointer-events-none absolute bottom-2 right-2 rounded-full bg-black/60 px-2 py-0.5 text-[11px] font-semibold text-white backdrop-blur-sm">1 / {{ project.gallery.len() + 1 }}</span>
           {% endif %}
         </div>
@@ -94,7 +94,7 @@
       <div class="flex flex-col justify-between space-y-3 md:col-span-6">
         <div class="space-y-1.5">
           <p class="text-xs font-semibold" style="color: var(--accent);">{{ project.date }} · {{ project.award }}</p>
-          <h3 class="text-2xl font-bold">
+          <h3 class="text-xl font-bold sm:text-2xl">
             <a href="/projects/{{ project.slug }}" class="hover:underline">{{ project.name }}</a>
           </h3>
           <p class="text-xs font-medium opacity-70">Role: {{ project.role }}</p>
@@ -105,9 +105,9 @@
             <span class="rounded border px-2 py-0.5 opacity-80" style="border-color: var(--border);">{{ tech }}</span>
           {% endfor %}
         </div>
-        <div class="flex items-center justify-between pt-2 text-sm font-medium">
-          <a href="/projects/{{ project.slug }}" class="hover:underline" style="color: var(--accent);">Case study &rarr;</a>
-          <a href="{{ project.repo_url }}" target="_blank" rel="noopener noreferrer" class="opacity-75 hover:underline">GitHub &nearr;</a>
+        <div class="flex items-center justify-between pt-1 text-sm font-medium sm:pt-2">
+          <a href="/projects/{{ project.slug }}" class="inline-flex min-h-[44px] items-center hover:underline sm:min-h-0" style="color: var(--accent);">Case study &rarr;</a>
+          <a href="{{ project.repo_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] items-center opacity-75 hover:underline sm:min-h-0">GitHub &nearr;</a>
         </div>
       </div>
     </article>
@@ -116,23 +116,23 @@
   </div>
 </section>
 
-<section id="career" class="reveal relative mt-16 space-y-6">
+<section id="career" class="reveal relative mt-12 scroll-mt-16 space-y-5 sm:mt-16 sm:space-y-6">
   {% include "partials/cat_hanging.html" %}
-  <div class="flex flex-wrap items-center justify-between gap-3">
-    <h2 class="text-2xl font-bold tracking-tight">Career &amp; Education (2022 – Present)</h2>
-    <div class="flex items-center gap-2 text-xs">
-      <button id="career-prev" type="button" class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border font-bold hover:opacity-80" style="border-color: var(--border);" aria-label="Previous milestone">&uarr;</button>
-      <button id="career-next" type="button" class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border font-bold hover:opacity-80" style="border-color: var(--border);" aria-label="Next milestone">&darr;</button>
+  <div class="flex items-center justify-between gap-3 sm:flex-wrap">
+    <h2 class="text-xl font-bold tracking-tight sm:text-2xl">Career &amp; Education (2022 – Present)</h2>
+    <div class="flex shrink-0 items-center gap-2 text-xs">
+      <button id="career-prev" type="button" class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border font-bold active:scale-95 hover:opacity-80 sm:h-9 sm:w-9" style="border-color: var(--border);" aria-label="Previous milestone">&uarr;</button>
+      <button id="career-next" type="button" class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border font-bold active:scale-95 hover:opacity-80 sm:h-9 sm:w-9" style="border-color: var(--border);" aria-label="Next milestone">&darr;</button>
     </div>
   </div>
-  <ol class="space-y-5 border-l-2 pl-6" style="border-color: var(--accent);">
+  <ol class="space-y-4 border-l-2 pl-4 sm:space-y-5 sm:pl-6" style="border-color: var(--accent);">
     {% for item in milestones %}
-    <li data-milestone-card class="milestone-card relative space-y-1.5 rounded-xl border p-4" style="background-color: var(--surface); border-color: var(--border);">
+    <li data-milestone-card class="milestone-card relative space-y-1.5 rounded-xl border p-3.5 sm:p-4" style="background-color: var(--surface); border-color: var(--border);">
       <div class="flex flex-wrap items-center gap-2">
         <span class="rounded px-2 py-0.5 text-xs font-bold" style="background-color: var(--accent-soft); color: var(--accent);">{{ item.year }}</span>
         <span class="text-xs font-semibold uppercase tracking-wider opacity-75">{{ item.period }} · {{ item.category }}</span>
       </div>
-      <h3 class="text-lg font-bold">{{ item.title }} — {{ item.institution }}</h3>
+      <h3 class="text-base font-bold leading-snug sm:text-lg">{{ item.title }} — {{ item.institution }}</h3>
       <p class="text-sm opacity-85">{{ item.summary }}</p>
       <ul class="list-disc pl-5 text-sm opacity-80">
         {% for h in item.highlights %}

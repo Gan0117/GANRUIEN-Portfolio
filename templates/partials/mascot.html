@@ -1,14 +1,15 @@
-<aside class="mascot-dock no-print fixed bottom-4 right-4 z-50 flex flex-col items-end gap-2.5" aria-label="Interactive mascot assistant">
+<aside class="mascot-dock no-print fixed bottom-3 right-3 z-50 flex flex-col items-end gap-2 sm:bottom-4 sm:right-4 sm:gap-2.5" aria-label="Interactive mascot assistant">
   <!-- Manga-Style Speech Bubble -->
   <div
     id="mascot-bubble"
     role="status"
     aria-live="polite"
-    class="manga-bubble relative hidden max-w-[260px] rounded-2xl border-2 px-4 py-3 text-xs font-semibold leading-snug"
+    class="manga-bubble relative hidden max-w-[215px] cursor-pointer rounded-2xl border-2 px-3 py-2 text-[11px] font-semibold leading-snug sm:max-w-[260px] sm:cursor-default sm:px-4 sm:py-3 sm:text-xs"
     style="background-color: var(--surface); border-color: var(--text); color: var(--text);"
   >
     <span id="mascot-bubble-tag" class="mb-1 hidden text-[10px] font-extrabold uppercase tracking-wider" style="color: var(--accent);">Fun Fact About Me</span>
     <p id="mascot-bubble-text"></p>
+    <span class="mt-1 block text-[9px] font-medium opacity-55 sm:hidden">Tap to dismiss</span>
   </div>
 
   <div class="flex items-end">
@@ -16,11 +17,11 @@
       id="mascot-btn"
       data-funfact-cat
       type="button"
-      class="group relative flex cursor-pointer items-center justify-center bg-transparent p-0 transition-transform duration-200 hover:scale-105 active:scale-95"
+      class="group relative flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center bg-transparent p-0 transition-transform duration-200 hover:scale-105 active:scale-95"
       aria-label="Interact with sitting tabby cat mascot for a fun fact"
       title="Click me for a fun fact!"
     >
-      <svg id="mascot-svg" viewBox="0 0 92 84" class="h-24 w-24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <svg id="mascot-svg" viewBox="0 0 92 84" class="h-14 w-14 sm:h-24 sm:w-24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
           <clipPath id="clip-cat-mascot">
             <path

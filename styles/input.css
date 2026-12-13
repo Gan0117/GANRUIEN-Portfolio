@@ -260,6 +260,73 @@ body {
   scroll-snap-align: start;
 }
 
+/* Hide scrollbars cleanly on horizontal pill rails */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Mobile-Only Refinements (< 768px) — PC view (>= 768px) remains unchanged */
+@media (max-width: 767px) {
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Compact pull-switch so it sits cleanly inside the mobile header without overlapping cards */
+  .pull-switch-wrap {
+    right: max(0.35rem, env(safe-area-inset-right));
+  }
+
+  .pull-switch-btn {
+    padding: 0 4px 4px 4px;
+  }
+
+  .pull-switch-svg {
+    width: 30px;
+    height: 54px;
+  }
+
+  /* Proportionate sky sun/moon on mobile hero */
+  .sky-sun,
+  .sky-moon {
+    top: 4.5rem;
+    right: max(0.75rem, env(safe-area-inset-right));
+    width: 104px;
+    height: 104px;
+  }
+
+  /* Un-stick project cards on mobile so they flow naturally without colliding or clipping */
+  .project-timeline-card {
+    position: static;
+    top: auto;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  /* Align compact manga bubble tail with smaller mobile mascot */
+  .manga-bubble {
+    box-shadow: 3px 3px 0 var(--text);
+  }
+
+  .manga-bubble::after {
+    bottom: -7px;
+    right: 16px;
+    width: 11px;
+    height: 11px;
+  }
+
+  /* Keep blog code blocks contained on narrow screens */
+  article pre {
+    overflow-x: auto;
+    max-width: 100%;
+  }
+}
+
 /* Mobile Landscape Orientation Support */
 @media (orientation: landscape) and (max-height: 500px) {
   .pull-switch-svg {

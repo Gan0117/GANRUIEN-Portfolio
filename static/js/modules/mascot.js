@@ -28,8 +28,18 @@ export function initMascot() {
   let rafPending = false;
   let pointerX = 0;
   let pointerY = 0;
+  let mobileHideTimer = null;
 
+  const isMobile = () => window.innerWidth < 768;
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const scheduleMobileAutoHide = () => {
+    clearTimeout(mobileHideTimer);
+    if (!isMobile()) return;
+    mobileHideTimer = setTimeout(() => {
+      bubble.classList.add('hidden');
+    }, 4200);
+  };
 
   const say = (text, { isFunFact = false, force = false } = {}) => {
     if (chatDismissed && !force) return;
@@ -39,7 +49,15 @@ export function initMascot() {
       bubbleTag.classList.toggle('hidden', !isFunFact);
     }
     bubble.classList.remove('hidden');
+    scheduleMobileAutoHide();
   };
+
+  // On mobile, tapping the speech bubble immediately dismisses it so it never blocks reading
+  bubble.addEventListener('click', () => {
+    if (!isMobile()) return;
+    clearTimeout(mobileHideTimer);
+    bubble.classList.add('hidden');
+  });
 
   // Clicking ANY cat (laying, hanging, or sitting mascot) shows a fun fact
   document.querySelectorAll('[data-funfact-cat]').forEach((catEl) => {

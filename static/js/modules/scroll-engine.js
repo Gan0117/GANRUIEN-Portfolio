@@ -64,13 +64,27 @@ export function initScrollEngine() {
   // 3. Scroll-Driven Sticky Project Timeline & Arrow Navigation (← / → + Timeline Nodes)
   const projectCards = Array.from(document.querySelectorAll('[data-project-card]'));
   const timelineNodes = Array.from(document.querySelectorAll('[data-proj-timeline-node]'));
+  const timelineRail = document.getElementById('proj-timeline-rail');
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isMobileViewport = () => window.innerWidth < 768;
   let activeProject = 0;
 
+  const centerActiveNodeInRail = (idx) => {
+    if (!timelineRail || !timelineNodes[idx] || !isMobileViewport()) return;
+    const node = timelineNodes[idx];
+    const targetLeft = node.offsetLeft - (timelineRail.clientWidth - node.offsetWidth) / 2;
+    timelineRail.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+  };
+
   const setActiveProject = (idx, notifyMascot = false) => {
-    activeProject = (idx + projectCards.length) % projectCards.length;
+    const nextIdx = (idx + projectCards.length) % projectCards.length;
+    const changed = nextIdx !== activeProject;
+    activeProject = nextIdx;
     projectCards.forEach((card, i) => card.classList.toggle('is-selected', i === activeProject));
     timelineNodes.forEach((node, i) => node.classList.toggle('is-active', i === activeProject));
+    if (changed) {
+      centerActiveNodeInRail(activeProject);
+    }
     if (notifyMascot) {
       const slug = projectCards[activeProject]?.getAttribute('data-project-slug');
       if (slug) {
@@ -82,8 +96,12 @@ export function initScrollEngine() {
   const selectProject = (idx, scrollIntoView = false) => {
     if (!projectCards.length) return;
     setActiveProject(idx, true);
+    centerActiveNodeInRail(activeProject);
     if (scrollIntoView) {
-      projectCards[activeProject].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      projectCards[activeProject].scrollIntoView({
+        behavior: 'smooth',
+        block: isMobileViewport() ? 'start' : 'center',
+      });
     }
   };
 
@@ -99,23 +117,29 @@ export function initScrollEngine() {
       });
     });
 
-    // Scroll-path motion: cards glide in smoothly as visitor scrolls and lock cleanly into sticky position
+    // Scroll-path motion: cards glide in smoothly on desktop; stay clean & static on mobile
     let projTicking = false;
     const updateProjectTimelineMotion = () => {
       projTicking = false;
       const vh = window.innerHeight || 800;
+      const mobile = isMobileViewport();
       let currentIdx = 0;
       const heroEl = document.getElementById('hero');
       const careerEl = document.getElementById('career');
 
       projectCards.forEach((card, i) => {
         const rect = card.getBoundingClientRect();
-        const progress = Math.min(1, Math.max(0, (vh - rect.top) / (vh * 0.55)));
-        if (!reducedMotion) {
-          const offsetX = (1 - progress) * (i % 2 === 0 ? -36 : 36);
-          const scale = 0.94 + progress * 0.06;
-          card.style.transform = `translate3d(${offsetX.toFixed(1)}px, 0, 0) scale(${scale.toFixed(3)})`;
-          card.style.opacity = String((0.35 + progress * 0.65).toFixed(2));
+        if (mobile) {
+          if (card.style.transform) card.style.transform = '';
+          if (card.style.opacity) card.style.opacity = '';
+        } else {
+          const progress = Math.min(1, Math.max(0, (vh - rect.top) / (vh * 0.55)));
+          if (!reducedMotion) {
+            const offsetX = (1 - progress) * (i % 2 === 0 ? -36 : 36);
+            const scale = 0.94 + progress * 0.06;
+            card.style.transform = `translate3d(${offsetX.toFixed(1)}px, 0, 0) scale(${scale.toFixed(3)})`;
+            card.style.opacity = String((0.35 + progress * 0.65).toFixed(2));
+          }
         }
         if (rect.top <= vh * 0.45) {
           currentIdx = i;

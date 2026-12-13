@@ -22,21 +22,21 @@
   {% include "partials/pull_switch.html" %}
 
   <header class="sticky top-0 z-40 border-b backdrop-blur-md" style="border-color: var(--border); background-color: color-mix(in srgb, var(--bg) 86%, transparent);">
-    <nav class="site-header-nav mx-auto flex max-w-5xl items-center justify-between px-4 py-3 pr-16 sm:px-6 sm:pr-20" aria-label="Main navigation">
-      <a href="/" class="text-base font-bold tracking-tight">{{ profile.name }}</a>
-      <div class="flex items-center gap-4 text-sm font-medium sm:gap-6">
-        <a href="/#projects" class="py-2 hover:underline">Projects</a>
-        <a href="/#career" class="py-2 hover:underline">Career</a>
-        <a href="/resume.pdf" class="rounded-lg px-3 py-1.5 text-white transition-opacity hover:opacity-90" style="background-color: var(--accent);">PDF</a>
+    <nav class="site-header-nav mx-auto flex max-w-5xl items-center justify-between px-3.5 py-1.5 pr-14 sm:px-6 sm:py-3 sm:pr-20" aria-label="Main navigation">
+      <a href="/" class="inline-flex min-h-[44px] items-center text-[15px] font-bold tracking-tight sm:min-h-0 sm:text-base">{{ profile.name }}</a>
+      <div class="flex items-center gap-1.5 text-xs font-medium sm:gap-6 sm:text-sm">
+        <a href="/#projects" class="inline-flex min-h-[44px] items-center px-2 py-2 hover:underline sm:min-h-0 sm:px-0">Projects</a>
+        <a href="/#career" class="inline-flex min-h-[44px] items-center px-2 py-2 hover:underline sm:min-h-0 sm:px-0">Career</a>
+        <a href="/resume.pdf" class="inline-flex min-h-[36px] items-center rounded-lg px-3 py-1.5 text-white transition-opacity hover:opacity-90 sm:min-h-0" style="background-color: var(--accent);">PDF</a>
       </div>
     </nav>
   </header>
 
-  <main class="relative z-10 mx-auto max-w-5xl px-4 py-10 sm:px-6">
+  <main class="relative z-10 mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-10">
     {% block content %}{% endblock %}
   </main>
 
-  <footer class="relative z-10 mt-16 border-t py-8 text-center text-sm" style="border-color: var(--border); color: var(--text-muted);">
+  <footer class="relative z-10 mt-12 border-t px-4 pb-24 pt-7 text-center text-xs sm:mt-16 sm:px-0 sm:py-8 sm:text-sm" style="border-color: var(--border); color: var(--text-muted);">
     <p>&copy; 2026 {{ profile.name }} · Built with Rust (Axum + Askama)</p>
   </footer>
 

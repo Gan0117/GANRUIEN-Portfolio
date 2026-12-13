@@ -10,15 +10,15 @@
       <p class="text-base opacity-80">{{ profile.title }} · {{ profile.location }}</p>
       <p class="mt-1 text-sm font-semibold" style="color: var(--accent);">{{ profile.internship_status }}</p>
     </div>
-    <a href="/resume.pdf" class="rounded-lg px-4 py-2 text-sm font-semibold text-white" style="background-color: var(--accent);">Download PDF Resume</a>
+    <a href="/resume.pdf" class="flex min-h-[44px] w-full items-center justify-center rounded-xl px-4 py-2.5 text-sm font-semibold text-white sm:inline-block sm:min-h-0 sm:w-auto sm:rounded-lg sm:py-2" style="background-color: var(--accent);">Download PDF Resume</a>
   </div>
 
-  <div class="grid gap-4 text-sm sm:grid-cols-2">
-    <div><strong>Email:</strong> <a href="mailto:{{ profile.email }}" class="underline">{{ profile.email }}</a></div>
+  <div class="grid gap-3 rounded-xl border p-4 text-sm sm:grid-cols-2 sm:gap-4 sm:border-0 sm:p-0" style="border-color: var(--border);">
+    <div class="break-words"><strong>Email:</strong> <a href="mailto:{{ profile.email }}" class="underline">{{ profile.email }}</a></div>
     <div><strong>Phone:</strong> <button type="button" data-phone-reveal="{{ profile.phone }}" class="cursor-pointer underline">Click to reveal</button></div>
     <div><strong>Languages:</strong> {{ profile.languages.join(" · ") }}</div>
     <div><strong>Hobbies:</strong> {{ profile.hobbies.join(" · ") }}</div>
-    <div><strong>GitHub:</strong> <a href="{{ profile.github }}" target="_blank" rel="noopener noreferrer" class="underline">{{ profile.github }}</a></div>
+    <div class="break-all sm:break-normal"><strong>GitHub:</strong> <a href="{{ profile.github }}" target="_blank" rel="noopener noreferrer" class="underline">{{ profile.github }}</a></div>
     <div><strong>LinkedIn:</strong> <a href="{{ profile.linkedin }}" target="_blank" rel="noopener noreferrer" class="underline">Profile</a></div>
   </div>
 

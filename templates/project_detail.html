@@ -3,11 +3,11 @@
 {% block title %}{{ project.name }} — {{ profile.name }}{% endblock %}
 
 {% block content %}
-<article class="space-y-6">
-  <a href="/#projects" class="text-sm font-medium hover:underline" style="color: var(--accent);">&larr; Back to projects</a>
+<article class="space-y-5 sm:space-y-6">
+  <a href="/#projects" class="inline-flex min-h-[44px] items-center text-sm font-medium hover:underline sm:min-h-0" style="color: var(--accent);">&larr; Back to projects</a>
   <div class="space-y-2">
-    <p class="text-sm font-semibold" style="color: var(--accent);">{{ project.award }} · {{ project.date }}</p>
-    <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">{{ project.name }}</h1>
+    <p class="text-xs font-semibold sm:text-sm" style="color: var(--accent);">{{ project.award }} · {{ project.date }}</p>
+    <h1 class="text-2xl font-extrabold tracking-tight sm:text-4xl">{{ project.name }}</h1>
     <p class="text-sm opacity-75">Role: {{ project.role }}</p>
   </div>
   <div data-gallery class="relative aspect-video overflow-hidden rounded-2xl border" style="background-color: var(--surface-elevated); border-color: var(--border);">
@@ -23,14 +23,14 @@
       <span data-gallery-counter class="pointer-events-none absolute bottom-3 right-3 rounded-full bg-black/60 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-sm">1 / {{ project.gallery.len() + 1 }}</span>
     {% endif %}
   </div>
-  <p class="text-base leading-relaxed opacity-90">{{ project.summary }}</p>
+  <p class="text-[15px] leading-relaxed opacity-90 sm:text-base">{{ project.summary }}</p>
   <div class="flex flex-wrap gap-2 text-xs">
     {% for tech in project.stack %}
       <span class="rounded-md border px-2.5 py-1 font-medium">{{ tech }}</span>
     {% endfor %}
   </div>
   <div class="pt-2">
-    <a href="{{ project.repo_url }}" target="_blank" rel="noopener noreferrer" class="inline-block rounded-lg px-4 py-2 text-sm font-semibold text-white" style="background-color: var(--accent);">View GitHub Repository &nearr;</a>
+    <a href="{{ project.repo_url }}" target="_blank" rel="noopener noreferrer" class="flex min-h-[46px] w-full items-center justify-center rounded-xl px-4 py-2.5 text-sm font-semibold text-white sm:inline-block sm:min-h-0 sm:w-auto sm:rounded-lg sm:py-2" style="background-color: var(--accent);">View GitHub Repository &nearr;</a>
   </div>
 </article>
 {% endblock %}
