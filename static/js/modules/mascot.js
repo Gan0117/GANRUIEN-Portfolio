@@ -18,7 +18,7 @@ export function initMascot() {
     ecopal: 'This is my first ever project get into hackathon finalist.',
     holyship: 'First Championship. We get wet from raining but still a champion!',
     cityresponder: 'Great Experience in IoT Hackathon. Learn a lot from this competition.',
-    jomparttime: 'Still in progresssssssssss.',
+    tapfish: 'A cozy 2D pixel-art fishing game — try it on itch.io!',
     career: 'Know more about me here!'
   };
 

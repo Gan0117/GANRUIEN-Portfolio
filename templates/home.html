@@ -107,7 +107,7 @@
         </div>
         <div class="flex items-center justify-between pt-1 text-sm font-medium sm:pt-2">
           <a href="/projects/{{ project.slug }}" class="inline-flex min-h-[44px] items-center hover:underline sm:min-h-0" style="color: var(--accent);">Case study &rarr;</a>
-          <a href="{{ project.repo_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] items-center opacity-75 hover:underline sm:min-h-0">GitHub &nearr;</a>
+          <a href="{{ project.repo_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] items-center opacity-75 hover:underline sm:min-h-0">{% if project.repo_url.contains("itch.io") %}Play on itch.io{% else %}GitHub{% endif %} &nearr;</a>
         </div>
       </div>
     </article>

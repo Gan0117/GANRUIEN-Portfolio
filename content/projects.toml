@@ -49,14 +49,14 @@ gallery = [
 featured = true
 
 [[projects]]
-slug = "jomparttime"
-name = "JomParttime"
-award = "ILMUcode: Jom Bina Hackathon (YTL AI Labs) · Latest"
+slug = "tapfish"
+name = "TapFish"
+award = "Indie Game · itch.io · Latest"
 date = "Dec 2026"
-role = "Team Leader"
-summary = "\"LinkedIn for Part-Timers in Malaysia\" — turns informal event and gig shifts into a verified, portable Work Passport with YTL ILMU AI ComCard & multilingual chat parsing, conflict-free scheduling, live-camera watermarked attendance, and mutual reviews."
-stack = ["Next.js", "TypeScript", "Prisma", "Supabase", "ILMU AI"]
-repo_url = "https://github.com/Gan0117/JomParttime"
-cover_image = "/static/images/projects/JomParttime/JomParttime.png"
+role = "Solo Developer"
+summary = "A cozy 2D top-down pixel-art mobile fishing game built with Godot and playable in the browser (HTML5) on itch.io."
+stack = ["Godot", "2D Pixel Art", "HTML5", "Mobile"]
+repo_url = "https://gan0117.itch.io/tapfish"
+cover_image = "/static/images/projects/TapFish/TapFish.png"
 gallery = []
 featured = true
